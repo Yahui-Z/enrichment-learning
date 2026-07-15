@@ -1,0 +1,43 @@
+# Small public demonstration dataset. This does not alter configs/element.yaml.
+dataset: SYNTHETIC
+base_clock: synthetic_clock
+base_clock_cpgs: 6
+transform: none
+feature_selection: synthetic_source
+num_runs: 1
+seed: 42
+test_size: 0.25
+val_size: 0.20
+
+data:
+  age_path: data/synthetic/age.csv
+  methylation_path: data/synthetic/methylation.csv
+  coefficients_path: data/synthetic/base_clock_coefficients.csv
+
+original_clock:
+  prediction_path: data/synthetic/original_clock_predictions.csv
+  prediction_column: SyntheticClock
+  prediction_source: deterministic synthetic base-clock predictions
+  methylclock_name: SyntheticClock
+  methylclock_methylation_path: data/synthetic/methylation.csv
+
+annotation:
+  full_path: data/synthetic/cpg_annotation.csv
+  description: synthetic CpG chromosome, position, and gene assignments
+
+shared:
+  feature_space: synthetic_source
+  source_probes_path: data/synthetic/source_cpgs.csv
+
+kriged:
+  method: gaussian_kernel
+  source_probes_path: data/synthetic/source_cpgs.csv
+
+dnn:
+  top_k: 16
+  hidden_dim: 8
+  l2: 0.0005
+
+enrichment:
+  l1: 0.0001
+  l2: 0.0001

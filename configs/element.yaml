@@ -1,0 +1,49 @@
+# ELEMENT configuration.
+# All methods use 10 replicates with seeds 42--51 and the same 25% test split.
+# Private analysis data are not distributed with this repository; update the
+# paths below or preserve this directory layout under data/ before running.
+
+dataset: ELEMENT
+base_clock: pedbe
+base_clock_cpgs: 94
+transform: wu
+feature_selection: pedbe_source
+num_runs: 10
+seed: 42
+test_size: 0.25
+val_size: 0.20
+
+data:
+  age_path: data/private/age.csv
+  methylation_path: data/private/methylation.csv
+  coefficients_path: data/reference/base_clock_coefficients.csv
+
+original_clock:
+  prediction_path: data/private/original_clock_predictions.csv
+  prediction_column: PedBE
+  prediction_source: published clock predictions
+  methylclock_name: PedBE
+  methylclock_methylation_path: data/private/methylclock_input.csv
+
+annotation:
+  full_path: data/reference/cpg_annotation.csv
+  description: EPIC v1 full annotation with chromosome and genomic position
+
+shared:
+  feature_space: pedbe_source
+  source_probes_path: data/reference/pedbe_source_cpgs.csv
+
+kriged:
+  method: gaussian_kernel
+  source_probes_path: data/reference/pedbe_source_cpgs.csv
+
+# The DNN grid varies top_k, hidden_dim, and l2.
+dnn:
+  top_k: 300
+  hidden_dim: 32
+  l2: 0.0001
+
+# The Enrichment grid varies auxiliary l1 and l2.
+enrichment:
+  l1: 0.001
+  l2: 0.001
