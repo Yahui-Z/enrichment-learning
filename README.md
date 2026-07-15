@@ -1,7 +1,6 @@
 # Enrichment learning manuscript code
 
-This repository contains implementations of the Original Clock, Shared,
-Kriged, DNN, and Enrichment methods used in the manuscript. Dataset-specific
+This repository contains implementations of the enrichment learning method and other competing methods used in the manuscript. Dataset-specific
 paths and clock definitions live in `configs/`; method code under `src/` is
 dataset-agnostic.
 
